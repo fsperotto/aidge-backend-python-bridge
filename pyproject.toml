@@ -1,66 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "aidge_backend_python_bridge"
-description="Aidge Backend Python Bridge"
-dependencies = [
-    # "numpy>=1.20",
-    "aidge_core"
-]
-
-requires-python = ">= 3.10"
+name = "aidge-backend-python-bridge"
+version = "0.1.0"
+description = "Attach Python implementations to Aidge operators"
 readme = "README.md"
-#license = { file = "LICENSE"}
+requires-python = ">=3.10"
+license = "EPL-2.0"
 license-files = ["LICENSE"]
-classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
-    "Intended Audience :: Developers",
-    "Intended Audience :: Education",
-    "Intended Audience :: Science/Research",
-#    "License :: OSI Approved :: Eclipse Public License 2.0 (EPL-2.0)",
-    "Programming Language :: C++",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3 :: Only",
-    "Topic :: Scientific/Engineering",
-    "Topic :: Scientific/Engineering :: Artificial Intelligence",
-    "Topic :: Software Development"
-]
-dynamic = ["version"] # defined by pbr
-
-[project.urls]
-Homepage = "https://www.deepgreen.ai/en/platform"
-Documentation = "https://eclipse.dev/aidge/"
-Repository = "https://gitlab.eclipse.org/eclipse/aidge/aidge_backend_python_bridge"
-Issues = "https://gitlab.eclipse.org/eclipse/aidge/aidge_backend_python_bridge/-/issues/"
-Changelog = "https://gitlab.eclipse.org/eclipse/aidge/aidge_backend_python_bridge/-/releases"
+dependencies = ["aidge-core>=0.11.1", "numpy>=1.21.6"]
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest", "aidge-backend-cpu>=0.11.1"]
 
-[build-system]
-requires = [
-    "setuptools>=64",
-    "pbr",
-	"pybind11", 
-	"cmake",
-#	"scikit-build-core"
-]
-build-backend = "setuptools.build_meta"
-#build-backend = "scikit_build_core.build"
-
-#####################################################
-# SETUPTOOLS
-#[tool.setuptools]
-#include-package-data = true
+[project.urls]
+Repository = "https://github.com/fsperotto/aidge-backend-python-bridge"
+Documentation = "https://eclipse.dev/aidge/"
 
 [tool.setuptools.packages.find]
-where = ["."]  # list of folders that contain the packages (["."] by default)
-include = ["aidge_backend_python_bridge*"]  # package names should match these glob patterns (["*"] by default)
-#[tool.setuptools.package-data]
-#'aidge_module_template' = ['**/*']
-#[tool.setuptools.exclude-package-data]
-#aidge_module_template = ["unit_tests*"] # exclude unit_tests which may be included as data
-
+include = ["aidge_backend_python_bridge*"]
