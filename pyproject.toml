@@ -13,7 +13,7 @@ license-files = ["LICENSE"]
 dependencies = ["aidge-core>=0.11.1", "numpy>=1.21.6"]
 
 [project.optional-dependencies]
-test = ["pytest", "aidge-backend-cpu>=0.11.1"]
+test = ["pytest", "aidge-backend-cpu>=0.11.1", "aidge-learning>=0.11.1"]
 
 [project.urls]
 Repository = "https://github.com/fsperotto/aidge-backend-python-bridge"
